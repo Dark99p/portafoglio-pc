@@ -1,0 +1,55 @@
+/* Ingresso dei CSS dell'app. Valori e ruoli in DESIGN.md.
+   Tailwind v4 senza preflight (solo theme e utilities): le schermate non ancora convertite restano identiche.
+   stile.css sta nel livello "base", così le classi Tailwind (livello "utilities") vincono dove usate. */
+@layer theme, base, components, utilities;
+
+@import "@fontsource-variable/inter";
+@import "tailwindcss/theme.css" layer(theme);
+@import "./stile.css" layer(base);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+/* I token puntano alle variabili dei temi (stile.css): il tema scuro funziona senza classi dark:. */
+@theme inline {
+  --font-sans: "Inter Variable", Inter, system-ui, sans-serif;
+
+  --color-canvas: var(--bg);
+  --color-surface: var(--card);
+  --color-ink: var(--ink);
+  --color-muted: var(--ink2);
+  --color-subtle: var(--ink3);
+  --color-line: var(--line);
+  --color-line-control: var(--lineControl);
+  --color-positive: var(--pos);
+  --color-negative: var(--neg);
+  --color-focus: var(--pos);
+  --color-chip: var(--chip);
+  --color-chip-on: var(--chipOn);
+  --color-on-chip-on: var(--chipOnInk);
+  --color-prev: var(--prev);
+
+  --text-display: 40px;
+  --text-display--line-height: 1.1;
+  --text-display--letter-spacing: -0.02em;
+  --text-display--font-weight: 700;
+  --text-h1: 28px;
+  --text-h1--line-height: 1.2;
+  --text-h1--letter-spacing: -0.01em;
+  --text-h1--font-weight: 700;
+  --text-figure: 22px;
+  --text-figure--line-height: 1.2;
+  --text-figure--letter-spacing: -0.01em;
+  --text-figure--font-weight: 700;
+  --text-h2: 16px;
+  --text-h2--line-height: 1.3;
+  --text-h2--font-weight: 600;
+  --text-body: 14px;
+  --text-body--line-height: 1.5;
+  --text-small: 13px;
+  --text-small--line-height: 1.45;
+  --text-caption: 12px;
+  --text-caption--line-height: 1.4;
+
+  --radius-control: 10px;
+  --radius-group: 12px;
+  --radius-container: 16px;
+}

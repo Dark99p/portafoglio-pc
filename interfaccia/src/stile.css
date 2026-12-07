@@ -1,0 +1,152 @@
+/* Stile dell'app: colori, misure e animazioni presi dalla tavola approvata da Leonardo. */
+
+html, body, #root { margin: 0; min-height: 100%; }
+
+.app {
+  color-scheme: light; /* menu, barre di scorrimento e campi nativi del browser seguono il tema */
+  --bg: #f3f4f6; --card: #ffffff; --ink: #0f172a; --ink2: #475569; --ink3: #5b6474; --line: #e5e7eb; --grid: #eef0f3;
+  --pos: #1c5cab; --neg: #c2410c; --chip: #eef1f6; --chipOn: #0f172a; --chipOnInk: #ffffff; --tip: #0f172a; --tipInk: #ffffff; --prev: #7f8898;
+  --lineControl: #7f8898; /* bordo che fa riconoscere un comando: 3.57:1 sulle schede (WCAG 1.4.11) */
+  --warnBg: #fff7ed; --warnLine: #fdba74; --warnRow: #ffffff; --warnRowLine: #fed7aa; --warnInk: #9a3412;
+  --infoBg: #eff6ff; --infoLine: #93c5fd; --infoInk: #1e40af;
+  font-family: "Inter Variable", Inter, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  background: var(--bg);
+  min-height: 100vh;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+}
+.app.dark {
+  color-scheme: dark;
+  --bg: #0d1117; --card: #161b22; --ink: #f1f5f9; --ink2: #c3cad6; --ink3: #9aa4b2; --line: #2a313c; --grid: #222932;
+  --pos: #6da7ec; --neg: #f59e6b; --chip: #222932; --chipOn: #f1f5f9; --chipOnInk: #0d1117; --tip: #f1f5f9; --tipInk: #0d1117; --prev: #6b7590;
+  --lineControl: #6b7590;
+  --warnBg: #1b1a17; --warnLine: #4a3a2b; --warnRow: #161b22; --warnRowLine: #33302b; --warnInk: #e6b48f;
+  --infoBg: #161d29; --infoLine: #2c3e5a; --infoInk: #a9c4ec;
+}
+.app a { color: var(--pos); }
+.app a:hover { color: var(--ink); }
+.app button, .app input, .app select { font-family: inherit; }
+/* Pressione (DESIGN.md, Movimento): giù in 80 ms, ritorno morbido con un leggero rimbalzo in 450 ms. Pulsanti e link. */
+.app button, .app a[href] {
+  transition: background-color .15s ease, color .15s ease, transform .45s cubic-bezier(.34, 1.56, .64, 1), filter .3s ease;
+}
+.app button:active:not(:disabled), .app a[href]:active {
+  transform: scale(.97); filter: brightness(.92);
+  transition-duration: .15s, .15s, .08s, .08s; transition-timing-function: ease, ease, ease-out, ease-out;
+}
+/* Nella finestra dell'app i link non si trascinano: il trascinamento lasciava "bloccata" la pressione dei comandi dopo */
+.app a[href] { -webkit-user-drag: none; }
+/* Voci dei menu a tendina: stessi colori del tema (senza, nel tema scuro Chrome le disegnava chiare su chiaro) */
+.app option { background: var(--card); color: var(--ink); }
+/* Focus da tastiera visibile ovunque (WCAG 2.4.7 e 2.4.11): anello del colore di fuoco, 6:1 sullo sfondo */
+.app :focus-visible { outline: 2px solid var(--pos); outline-offset: 2px; }
+
+/* Barra laterale */
+.side {
+  flex: 1 1 220px; max-width: 260px; min-width: 200px; box-sizing: border-box; padding: 28px 20px;
+  display: flex; flex-direction: column; gap: 28px; border-right: 1px solid var(--line); background: var(--card);
+}
+@media (min-width: 900px) { .side { position: sticky; top: 0; height: 100vh; align-self: flex-start; } }
+.side-marchio { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; }
+.side-voci { display: flex; flex-direction: column; gap: 4px; position: relative; }
+.side-pillola {
+  position: absolute; left: 0; right: 0; top: 0; height: 40px; border-radius: 10px; background: var(--chip);
+  pointer-events: none; transition: transform .45s cubic-bezier(.2, .8, .2, 1);
+}
+.side-voce {
+  text-decoration: none; position: relative; z-index: 1; display: flex; align-items: center; box-sizing: border-box;
+  height: 40px; padding: 0 12px; border-radius: 10px; font-size: 14px; color: var(--ink2) !important;
+  transition: background-color .15s ease, color .15s ease, transform .45s cubic-bezier(.34, 1.56, .64, 1), filter .3s ease;
+}
+.side-voce:hover { background: var(--chip); color: var(--ink) !important; }
+.side-voce[aria-current] { color: var(--ink) !important; font-weight: 600; }
+.side-voce[aria-current]:hover { background: transparent; }
+.side-piede { margin-top: auto; display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--ink3); line-height: 1.5; }
+.side-piede strong { font-weight: 600; color: var(--ink2); }
+.avviso-motore { color: var(--warnInk); font-weight: 600; }
+
+/* Contenuto */
+.app > main {
+  flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 28px 32px 48px;
+  display: flex; flex-direction: column; gap: 24px; animation: pageIn .45s cubic-bezier(.2, .7, .2, 1) both;
+}
+.testata { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between; }
+.testata-titoli { display: flex; flex-direction: column; gap: 4px; }
+.testata-titoli small { font-size: 13px; color: var(--ink3); }
+.testata h1 { margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.01em; }
+.scheda {
+  background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px;
+  display: flex; flex-direction: column; gap: 12px; animation: rise .5s cubic-bezier(.2, .7, .2, 1) both;
+}
+.scheda h2 { margin: 0; font-size: 16px; font-weight: 600; }
+.sottotitolo { font-size: 14px; color: var(--ink2); }
+.nota { font-size: 12px; color: var(--ink3); }
+.griglia { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 16px; align-items: start; }
+.griglia-kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+.vuoto { padding: 24px; text-align: center; color: var(--ink3); font-size: 14px; }
+
+/* Comandi */
+.gruppo-chip { display: flex; flex-wrap: wrap; gap: 6px; background: var(--card); padding: 4px; border-radius: 12px; border: 1px solid var(--lineControl); }
+.chip {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border: 0; border-radius: 8px;
+  background: transparent; color: var(--ink2); font-size: 14px; font-weight: 600; cursor: pointer;
+}
+.chip[aria-pressed="true"] { background: var(--chipOn); color: var(--chipOnInk); }
+.pallino { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 8px; }
+.bottone {
+  min-height: 44px; padding: 0 18px; border: 0; border-radius: 10px; background: var(--chipOn); color: var(--chipOnInk);
+  font-size: 14px; font-weight: 600; cursor: pointer;
+}
+.bottone.secondario { background: var(--card); color: var(--ink); border: 1px solid var(--lineControl); }
+.campo { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--ink3); }
+.campo input, .campo select, select.campo-solo {
+  min-height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--lineControl); background: var(--card); color: var(--ink); font-size: 14px;
+}
+.stato { font-size: 13px; color: var(--ink2); animation: fadeIn .3s ease both; }
+
+/* Interruttore del tema (sole / luna) */
+.tema {
+  position: relative; flex: 0 0 auto; display: flex; align-items: center; width: 72px; height: 38px; padding: 4px; box-sizing: border-box;
+  border-radius: 999px; border: 1px solid var(--lineControl); background: var(--chip); cursor: pointer;
+}
+.tema-pomello {
+  position: absolute; top: 3px; left: 3px; width: 30px; height: 30px; border-radius: 50%; background: var(--card);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .25); transition: transform .3s cubic-bezier(.2, .8, .2, 1);
+}
+.tema[aria-checked="true"] .tema-pomello { transform: translateX(34px); }
+.tema-icona { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; color: var(--ink3); transition: color .25s ease; }
+.tema[aria-checked="false"] .tema-sole, .tema[aria-checked="true"] .tema-luna { color: var(--ink); }
+
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes growY { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes growX { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes reveal { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  /* niente movimento alla pressione: resta solo il passo di colore */
+  .app button:active:not(:disabled), .app a[href]:active { transform: none; }
+}
+@keyframes pageIn { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: none; } }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* Grafici e liste */
+.legenda { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; color: var(--ink2); }
+.legenda > span { display: flex; align-items: center; gap: 8px; }
+.quadretto { display: inline-block; width: 12px; height: 12px; border-radius: 3px; flex: 0 0 12px; }
+.kpi { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; animation: rise .5s cubic-bezier(.2, .7, .2, 1) both; }
+.kpi > small { font-size: 13px; color: var(--ink2); }
+.kpi > strong { font-size: 30px; font-weight: 700; letter-spacing: -0.01em; }
+.kpi > span { font-size: 13px; color: var(--ink2); }
+.kpi-parti { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 13px; }
+.kpi-parti > div { display: grid; grid-template-columns: 10px 1fr auto; gap: 8px; align-items: center; }
+.lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.riga-movimento { display: grid; grid-template-columns: 52px 1fr auto; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+.riga-movimento small { font-size: 12px; color: var(--ink3); }
+.app button:disabled { opacity: .45; cursor: not-allowed; }
+.app button:disabled:active { transform: none; }
+.app td, .app th { white-space: nowrap; }
+.app td.a-capo { white-space: normal; }
