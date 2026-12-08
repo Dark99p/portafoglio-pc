@@ -98,3 +98,7 @@ This is an **AI-assisted project**. I came up with the idea and the requirements
 report), discussed the technical choices — for example a lightweight window instead of Tauri, to avoid an 8 GB toolchain —
 directed [Claude Code](https://claude.com/claude-code) through prompts and tested each phase with real use, reporting
 bugs and missing features. The code was written by Claude Code under that direction.
+
+## License
+
+[MIT](LICENSE) © 2026 Leonardo Pisana
