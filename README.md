@@ -6,6 +6,13 @@
 I use it every week to see where my money goes. Bank data, the database and the keys live only in
 `%LOCALAPPDATA%\Portafoglio\` on the PC of the user — never in this repository.
 
+## Screenshots
+
+Taken in **demo mode**: every account and transaction below is invented by the built-in test-data generator.
+
+![Overview: total balance, monthly income and spending, spending by category](docs/screenshots/pc-overview.png)
+![Month page: spending compared with the previous month, day by day](docs/screenshots/pc-months.png)
+
 ## Features
 
 - **Bank sync (PSD2 open banking)** through [Enable Banking](https://enablebanking.com): accounts and transactions
